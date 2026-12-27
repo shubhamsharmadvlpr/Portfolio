@@ -504,38 +504,6 @@ try {
     min-inline-size: 0;
   }
 
-  .hero-aside {
-    margin-block-start: 2rem;
-    padding-inline-start: 1rem;
-    border-inline-start: 2px solid var(--rule-strong);
-    font-size: 0.8125rem;
-    line-height: 1.55;
-    color: var(--muted);
-  }
-
-  @media (min-width: 64rem) {
-    .hero-aside {
-      margin-block-start: 0.65rem;
-      padding-inline-start: 0;
-      border-inline-start: 0;
-    }
-  }
-
-  .hero-aside-label {
-    display: block;
-    font-family: var(--mono);
-    font-size: 0.7rem;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--subtle);
-    margin-block-end: 0.35rem;
-  }
-
-  .hero-aside p {
-    margin: 0;
-    text-wrap: pretty;
-  }
-
   /* Key-numbers ledger: hairline-separated, stated once */
   .ledger {
     margin-block-start: clamp(2.25rem, 4.5vw, 3.25rem);
@@ -1364,7 +1332,6 @@ try {
       margin-block-start: 0.35rem;
     }
 
-    .hero-aside,
     .exp-sidenote-margin {
       display: none !important;
     }
@@ -1552,13 +1519,6 @@ try {
               <button type="button" class="action-btn ink-link" id="print-btn">Print / PDF</button>
             </div>
           </div>
-
-          <aside class="side-col hero-aside" aria-label="Reading note">
-            <span class="hero-aside-label">Field Note</span>
-            <p>
-              Most infrastructure portfolios list tools. I tried to document the tradeoffs, bottlenecks, and architecture shifts behind the numbers instead.
-            </p>
-          </aside>
 
           <div class="full-col ledger" aria-label="Selected outcomes">
             <div class="ledger-cell">
