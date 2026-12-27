@@ -3,356 +3,2287 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Shubham Sharma — Manager, Cloud Engineering. 5.5+ years in multi-cloud Kubernetes, SRE, and automation.">
-<meta name="keywords" content="DevOps, SRE, Cloud Engineering, Kubernetes, AWS, GCP, Azure, Automation">
-<meta property="og:title" content="Shubham Sharma — Manager, Cloud Engineering">
-<meta property="og:description" content="Multi-cloud Kubernetes, SRE and automation — 5.5+ years of platform engineering.">
+<meta name="description" content="Shubham Sharma — Manager, Cloud Engineering. Multi-cloud Kubernetes, SRE, GitOps, and platform reliability across AWS, GCP, and Azure.">
+<meta name="keywords" content="Shubham Sharma, DevOps, SRE, Cloud Engineering Manager, Kubernetes, AWS, GCP, Azure, GitOps, Platform Engineering">
+<meta property="og:title" content="Shubham Sharma — Cloud Engineering Manager">
+<meta property="og:description" content="Multi-cloud Kubernetes, SRE, and platform engineering across 100+ clusters at scale.">
 <meta property="og:type" content="website">
-<title>Shubham Sharma — Manager, Cloud Engineering</title>
+<meta name="color-scheme" content="light dark">
+<script>
+try {
+  var saved = localStorage.getItem("color-scheme");
+  if (saved === "light" || saved === "dark") {
+    document.querySelector('meta[name="color-scheme"]').content = saved;
+  }
+} catch (e) {}
+</script>
+<title>Shubham Sharma — Cloud Engineering Manager</title>
 <link rel="icon" href="favicon_io/favicon.ico" type="image/x-icon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
 <style>
-  /* ============================================================
-     MAIN PORTFOLIO
-     Persistent node/vector field · cursor-reactive · decrypt text
-     Self-contained. Dependency-free (Canvas 2D). Three.js-ready.
-     ============================================================ */
-  :root{
-    --bg-0:#0a1030;
-    --bg-1:#0c1340;
-    --fg:#eef4ff;
-    --muted:#a6b8da;
-    --accent:#3ce8ff;
-    --accent-2:#9b8bff;
-    --accent-3:#ff7fd6;
-    --line:1px solid rgba(140,190,255,.22);
-    --panel:rgba(255,255,255,.055);
-    --panel-strong:rgba(255,255,255,.09);
-    --mono:"JetBrains Mono",ui-monospace,"Courier New",monospace;
-    --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  /* =====================================================================
+     SHUBHAM SHARMA — ENGINEERING MONOGRAPH & QUIET INDEX
+     Self-contained HTML/CSS/JS. Zero frameworks. Print-ready resume.
+     ===================================================================== */
+
+  :root {
+    color-scheme: light dark;
+
+    /* Raw palette tokens */
+    --bg-light: #faf9f5;
+    --surface-light: #f2f0e8;
+    --ink-light: #1a1917;
+    --muted-light: #625e57;
+    --subtle-light: #7c776e;
+    --rule-light: rgba(26, 25, 23, 0.13);
+    --rule-strong-light: rgba(26, 25, 23, 0.3);
+    --accent-light: #a94424;
+
+    --bg-dark: #121211;
+    --surface-dark: #1a1a18;
+    --ink-dark: #edebe6;
+    --muted-dark: #a09b92;
+    --subtle-dark: #7d7971;
+    --rule-dark: rgba(237, 235, 230, 0.13);
+    --rule-strong-dark: rgba(237, 235, 230, 0.3);
+    --accent-dark: #d97757;
+
+    /* Resolved tokens with fallback for older browsers */
+    --bg: var(--bg-light);
+    --surface: var(--surface-light);
+    --ink: var(--ink-light);
+    --muted: var(--muted-light);
+    --subtle: var(--subtle-light);
+    --rule: var(--rule-light);
+    --rule-strong: var(--rule-strong-light);
+    --accent: var(--accent-light);
+    --grain-opacity: 0.028;
+
+    /* Typography */
+    --serif: "Newsreader", Georgia, "Times New Roman", serif;
+    --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+    /* Layout */
+    --container: 68rem;
+    --measure: 42rem;
+    --sidenote: 17rem;
+    --col-gap: 4rem;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+    /* Scrollbar defaults */
+    --scrollbar-track: var(--surface);
+    --scrollbar-thumb: var(--subtle);
   }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth;scroll-padding-top:84px}
-  body{
-    background:
-      radial-gradient(1100px 760px at 12% -12%, rgba(60,232,255,.20), transparent 55%),
-      radial-gradient(1000px 760px at 92% -4%, rgba(155,139,255,.20), transparent 55%),
-      radial-gradient(900px 620px at 50% 116%, rgba(255,127,214,.14), transparent 55%),
-      linear-gradient(180deg, var(--bg-0), var(--bg-1));
-    background-attachment:fixed;
-    color:var(--fg);font-family:var(--sans);line-height:1.65;overflow-x:hidden;
+
+  /* Reflect <meta name="color-scheme"> override onto CSS property */
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+    --bg: var(--bg-dark);
+    --surface: var(--surface-dark);
+    --ink: var(--ink-dark);
+    --muted: var(--muted-dark);
+    --subtle: var(--subtle-dark);
+    --rule: var(--rule-dark);
+    --rule-strong: var(--rule-strong-dark);
+    --accent: var(--accent-dark);
+    --grain-opacity: 0.04;
   }
-  a{color:var(--accent);text-decoration:none}
-  ::selection{background:var(--accent);color:#06122a}
-  h1,h2,h3{font-family:var(--mono);font-weight:700;letter-spacing:-.4px}
 
-  /* ---- Living background ---- */
-  #field{position:fixed;inset:0;z-index:0;display:block}
-  .scrim{position:fixed;inset:0;z-index:1;pointer-events:none;
-    background:radial-gradient(1200px 800px at 50% 0%, rgba(60,232,255,.10), transparent 60%),
-               radial-gradient(1200px 800px at 80% 100%, rgba(155,139,255,.10), transparent 60%);}
+  :root:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+    --bg: var(--bg-light);
+    --surface: var(--surface-light);
+    --ink: var(--ink-light);
+    --muted: var(--muted-light);
+    --subtle: var(--subtle-light);
+    --rule: var(--rule-light);
+    --rule-strong: var(--rule-strong-light);
+    --accent: var(--accent-light);
+    --grain-opacity: 0.028;
+  }
 
-  /* ---- Top bar / nav ---- */
-  .topbar{position:fixed;inset:0 0 auto 0;z-index:40;display:flex;align-items:center;gap:14px;
-    padding:11px 18px;background:rgba(10,16,48,.55);border-bottom:var(--line);backdrop-filter:blur(10px)}
-  .topbar .brand{font-family:var(--mono);font-weight:700;letter-spacing:1px;color:var(--fg);font-size:15px}
-  .topbar .brand b{color:var(--accent)}
-  .topbar nav{display:flex;gap:16px;margin-left:auto}
-  .topbar nav a{font-family:var(--mono);font-size:12px;letter-spacing:.5px;color:var(--muted);transition:color .2s ease}
-  .topbar nav a:hover{color:var(--accent)}
-  @media(max-width:720px){.topbar nav{display:none}}
+  /* System dark fallback when following OS preference */
+  @media (prefers-color-scheme: dark) {
+    :root:not(:has(> head > meta[name="color-scheme"][content="light"])) {
+      --bg: var(--bg-dark);
+      --surface: var(--surface-dark);
+      --ink: var(--ink-dark);
+      --muted: var(--muted-dark);
+      --subtle: var(--subtle-dark);
+      --rule: var(--rule-dark);
+      --rule-strong: var(--rule-strong-dark);
+      --accent: var(--accent-dark);
+      --grain-opacity: 0.04;
+    }
+  }
 
-  .wrap{position:relative;z-index:10;max-width:1080px;margin:0 auto;padding:104px 22px 130px}
+  /* Modern light-dark() refinement */
+  @supports (color: light-dark(white, black)) {
+    :root {
+      --bg: light-dark(var(--bg-light), var(--bg-dark));
+      --surface: light-dark(var(--surface-light), var(--surface-dark));
+      --ink: light-dark(var(--ink-light), var(--ink-dark));
+      --muted: light-dark(var(--muted-light), var(--muted-dark));
+      --subtle: light-dark(var(--subtle-light), var(--subtle-dark));
+      --rule: light-dark(var(--rule-light), var(--rule-dark));
+      --rule-strong: light-dark(var(--rule-strong-light), var(--rule-strong-dark));
+      --accent: light-dark(var(--accent-light), var(--accent-dark));
+      --scrollbar-track: light-dark(#efede5, #181816);
+      --scrollbar-thumb: light-dark(#767168, #7d7971);
+    }
+  }
 
-  /* ---- Hero ---- */
-  .hero{padding:36px 0 22px}
-  .kicker{color:var(--accent);letter-spacing:3px;font-size:12px;text-transform:uppercase;margin-bottom:14px;font-family:var(--mono)}
-  h1{font-size:clamp(44px,9.5vw,108px);line-height:.95;letter-spacing:-2px}
-  h1 .decrypt{color:var(--fg)}
-  .role{margin-top:18px;color:var(--muted);font-size:clamp(14px,2.4vw,20px);font-family:var(--mono)}
-  .role b{color:var(--accent)}
-  .intro{margin-top:18px;max-width:680px;color:var(--fg);opacity:.92;font-size:16px}
-  .availability{display:inline-block;margin-top:20px;font-family:var(--mono);font-size:12px;letter-spacing:.5px;
-    color:var(--accent);border:1px solid var(--line);padding:6px 13px;border-radius:999px;background:rgba(60,232,255,.06)}
+  :root {
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+    accent-color: var(--accent);
+  }
 
-  /* ---- Sections ---- */
-  .sec{padding:44px 0 8px}
-  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:22px;border-bottom:var(--line);padding-bottom:12px}
-  .sec-head .idx{font-family:var(--mono);font-size:13px;color:var(--accent);letter-spacing:1px}
-  .sec-head h2{font-size:clamp(22px,4.4vw,36px);text-transform:none;letter-spacing:-.5px;color:var(--fg)}
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
 
-  /* Experience timeline */
-  .timeline{position:relative;margin-left:14px;padding-left:26px;border-left:2px solid rgba(155,139,255,.35)}
-  .job{position:relative;margin:0 0 28px}
-  .job::before{content:"";position:absolute;left:-34px;top:7px;width:14px;height:14px;border-radius:50%;
-    background:var(--accent);box-shadow:0 0 14px var(--accent)}
-  .job h3{font-size:19px;color:var(--fg)}
-  .job .meta{font-family:var(--mono);font-size:12px;color:var(--accent);letter-spacing:.5px;margin:3px 0 12px}
-  .job ul{list-style:none;display:grid;gap:9px}
-  .job li{position:relative;padding-left:22px;color:var(--fg);opacity:.94;font-size:14.5px}
-  .job li::before{content:"›";position:absolute;left:0;color:var(--accent-2);font-weight:700}
-  .job:focus-visible{outline:2px solid var(--accent);outline-offset:5px;border-radius:6px}
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    font-size: 100%;
+    background-color: var(--bg);
+    color: var(--ink);
+  }
 
-  /* Work grid */
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px}
-  .proj{border:var(--line);background:var(--panel);padding:18px;transition:border-color .3s ease,box-shadow .3s ease,background .3s ease}
-  .proj:hover{border-color:rgba(60,232,255,.5);background:var(--panel-strong);box-shadow:0 0 26px rgba(60,232,255,.14)}
-  .proj .top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
-  .proj h3{font-size:16px;color:var(--fg)}
-  .badge{font-family:var(--mono);font-size:10px;letter-spacing:1px;text-transform:uppercase;padding:3px 9px;border:1px solid var(--accent);color:var(--accent);border-radius:999px;white-space:nowrap}
-  .proj p{color:var(--fg);opacity:.92;font-size:14.5px;margin-bottom:12px}
-  .proj .metrics{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:12px}
-  .proj .metrics div{font-family:var(--mono)}
-  .proj .metrics b{display:block;color:var(--accent);font-size:18px}
-  .proj .metrics span{font-size:10px;letter-spacing:1px;color:var(--muted);text-transform:uppercase}
-  .tags{display:flex;flex-wrap:wrap;gap:7px}
-  .tags span{border:var(--line);padding:4px 10px;font-family:var(--mono);font-size:11px;color:var(--fg);transition:all .2s ease}
-  .tags span:hover{background:var(--accent);color:#06122a}
+  body {
+    margin: 0;
+    min-block-size: 100svh;
+    font-family: var(--sans);
+    font-size: 0.96875rem;
+    line-height: 1.62;
+    color: var(--ink);
+    background-color: var(--bg);
+    text-align: start;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    position: relative;
+  }
 
-  /* Skills */
-  .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
-  .skill{border:var(--line);background:var(--panel);padding:16px;transition:border-color .3s ease,background .3s ease}
-  .skill:hover{border-color:rgba(155,139,255,.55);background:var(--panel-strong)}
-  .skill h3{font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);margin-bottom:12px;font-family:var(--mono)}
-  .skill .items{display:flex;flex-wrap:wrap;gap:7px}
-  .skill .items span{border:var(--line);padding:4px 10px;font-family:var(--mono);font-size:12px}
+  /* Quiet tactile paper grain */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    opacity: var(--grain-opacity);
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 200px 200px;
+  }
 
-  /* Achievements */
-  .ach{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
-  .stat{border:var(--line);background:var(--panel);padding:18px;transition:transform .2s ease,border-color .3s ease}
-  .stat:hover{transform:translateY(-3px);border-color:rgba(60,232,255,.5)}
-  .stat .v{font-size:34px;color:var(--accent);font-family:var(--mono);font-weight:700}
-  .stat .l{font-size:11px;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase;margin-top:8px;font-family:var(--mono)}
-  .stat:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  ::selection {
+    background-color: var(--accent);
+    color: #faf9f5;
+  }
 
-  /* Contact */
-  .contact{display:flex;flex-wrap:wrap;gap:12px}
-  .contact a{display:inline-block;border:var(--line);padding:12px 18px;font-family:var(--mono);font-size:13px;letter-spacing:.5px;transition:all .2s ease}
-  .contact a:hover{background:var(--accent);color:#06122a;border-color:var(--accent)}
+  /* Skip link */
+  .skip-link {
+    position: absolute;
+    inset-block-start: -100%;
+    inset-inline-start: 1rem;
+    z-index: 100;
+    padding: 0.5rem 0.875rem;
+    background: var(--ink);
+    color: var(--bg);
+    font-family: var(--mono);
+    font-size: 0.8125rem;
+    text-decoration: none;
+  }
 
-  .foot{margin-top:42px;font-family:var(--mono);font-size:12px;letter-spacing:.5px;color:var(--muted);
-    border-top:var(--line);padding-top:18px;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between}
-  .foot a{color:var(--accent)}
+  .skip-link:focus {
+    inset-block-start: 0.75rem;
+  }
 
-  /* reveal-on-scroll (reduced-motion safe) */
-  .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
-  .reveal.in{opacity:1;transform:none}
+  /* Global focus treatment */
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
 
-  @media (prefers-reduced-motion: reduce){
-    #field{display:none}
-    .scrim{background:radial-gradient(1100px 760px at 12% -12%,rgba(60,232,255,.16),transparent 55%)}
-    .reveal{opacity:1;transform:none;transition:none}
-    *{animation:none!important;scroll-behavior:auto!important}
+  a {
+    color: inherit;
+  }
+
+  .ink-link {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+    text-decoration-color: var(--rule-strong);
+    transition: color 0.18s var(--ease), text-decoration-color 0.18s var(--ease), text-decoration-thickness 0.18s var(--ease);
+  }
+
+  .ink-link:hover {
+    color: var(--accent);
+    text-decoration-color: currentColor;
+    text-decoration-thickness: 1.5px;
+  }
+
+  .mono {
+    font-family: var(--mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .sr-only {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* Layout frame */
+  .page {
+    position: relative;
+    z-index: 2;
+    max-inline-size: var(--container);
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 3.5vw, 2.5rem);
+  }
+
+  /* Asymmetric monograph grid: reading column + margin sidenote track */
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  @media (min-width: 64rem) {
+    .grid {
+      grid-template-columns: minmax(0, var(--measure)) minmax(0, var(--sidenote));
+      column-gap: var(--col-gap);
+      align-items: start;
+    }
+
+    .grid > .main-col {
+      grid-column: 1;
+    }
+
+    .grid > .side-col {
+      grid-column: 2;
+    }
+
+    .grid > .full-col {
+      grid-column: 1 / -1;
+    }
+  }
+
+  /* =====================================================================
+     HEADER
+     ===================================================================== */
+  .site-header {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+    padding-block: 1.35rem 1.15rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    text-decoration: none;
+    font-family: var(--sans);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+
+  .brand-mark {
+    inline-size: 1.35rem;
+    block-size: 1.35rem;
+    flex-shrink: 0;
+  }
+
+  .brand:hover .brand-dot {
+    fill: var(--accent);
+  }
+
+  .brand-dot {
+    transition: fill 0.2s var(--ease);
+  }
+
+  .header-right {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1.35rem;
+    inline-size: 100%;
+  }
+
+  @media (min-width: 40rem) {
+    .header-right {
+      inline-size: auto;
+      justify-content: flex-end;
+    }
+  }
+
+  .site-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem 0.85rem;
+  }
+
+  .site-nav a {
+    font-family: var(--sans);
+    font-size: 0.8125rem;
+    color: var(--muted);
+    text-decoration: none;
+    padding-block: 0.2rem;
+    transition: color 0.18s var(--ease);
+  }
+
+  @media (min-width: 40rem) {
+    .site-nav {
+      gap: 0.35rem 1.25rem;
+    }
+
+    .site-nav a {
+      font-size: 0.875rem;
+    }
+  }
+
+  .site-nav a:hover {
+    color: var(--ink);
+  }
+
+  /* Quiet two-state theme toggle */
+  .theme-toggle {
+    appearance: none;
+    background: transparent;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    color: var(--muted);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 2rem;
+    block-size: 2rem;
+    padding: 0;
+    transition: color 0.18s var(--ease), border-color 0.18s var(--ease), background-color 0.18s var(--ease);
+  }
+
+  .theme-toggle:hover {
+    color: var(--ink);
+    border-color: var(--rule-strong);
+    background-color: var(--surface);
+  }
+
+  .theme-toggle svg {
+    inline-size: 0.95rem;
+    block-size: 0.95rem;
+  }
+
+  /* Show moon icon when currently rendered light; sun icon when rendered dark */
+  .theme-toggle .icon-sun,
+  .theme-toggle .label-light {
+    display: none;
+  }
+
+  .theme-toggle .icon-moon,
+  .theme-toggle .label-dark {
+    display: inline;
+  }
+
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-toggle .icon-sun,
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-toggle .label-light {
+    display: inline;
+  }
+
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-toggle .icon-moon,
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-toggle .label-dark {
+    display: none;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-toggle .icon-sun,
+    :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-toggle .label-light {
+      display: inline;
+    }
+    :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-toggle .icon-moon,
+    :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-toggle .label-dark {
+      display: none;
+    }
+  }
+
+  /* =====================================================================
+     HERO
+     ===================================================================== */
+  .hero {
+    padding-block: clamp(3rem, 7vw, 5.5rem) clamp(2.5rem, 5vw, 3.75rem);
+  }
+
+  .hero-name {
+    margin: 0;
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(2.25rem, 1.5rem + 2.4vw, 3.5rem);
+    line-height: 1.06;
+    letter-spacing: -0.025em;
+    font-optical-sizing: auto;
+    text-wrap: balance;
+    color: var(--ink);
+  }
+
+  .hero-subtitle {
+    margin: 0.7rem 0 0;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: clamp(1.125rem, 1rem + 0.45vw, 1.375rem);
+    line-height: 1.35;
+    color: var(--muted);
+    text-wrap: balance;
+  }
+
+  .hero-bio {
+    margin: 1.6rem 0 0;
+    max-inline-size: 58ch;
+    font-size: 1rem;
+    line-height: 1.68;
+    color: var(--ink);
+    text-wrap: pretty;
+  }
+
+  .hero-status {
+    margin: 1.15rem 0 0;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.02em;
+    color: var(--muted);
+  }
+
+  .hero-actions {
+    margin-block-start: 1.6rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem 1.5rem;
+    font-size: 0.9rem;
+  }
+
+  .action-btn {
+    appearance: none;
+    background: none;
+    border: 0;
+    padding: 0;
+    margin: 0;
+    font: inherit;
+    color: var(--ink);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.35rem;
+  }
+
+  .copy-feedback {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--accent);
+    min-inline-size: 0;
+  }
+
+  .hero-aside {
+    margin-block-start: 2rem;
+    padding-inline-start: 1rem;
+    border-inline-start: 2px solid var(--rule-strong);
+    font-size: 0.8125rem;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+
+  @media (min-width: 64rem) {
+    .hero-aside {
+      margin-block-start: 0.65rem;
+      padding-inline-start: 0;
+      border-inline-start: 0;
+    }
+  }
+
+  .hero-aside-label {
+    display: block;
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--subtle);
+    margin-block-end: 0.35rem;
+  }
+
+  .hero-aside p {
+    margin: 0;
+    text-wrap: pretty;
+  }
+
+  /* Key-numbers ledger: hairline-separated, stated once */
+  .ledger {
+    margin-block-start: clamp(2.25rem, 4.5vw, 3.25rem);
+    border-block: 1px solid var(--rule);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0;
+  }
+
+  @media (min-width: 46rem) {
+    .ledger {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .ledger-cell {
+    padding-block: 1.2rem;
+    padding-inline-end: 1.25rem;
+  }
+
+  .ledger-cell:nth-child(even) {
+    padding-inline-start: 1.25rem;
+    padding-inline-end: 0;
+    border-inline-start: 1px solid var(--rule);
+  }
+
+  .ledger-cell:nth-child(n + 3) {
+    border-block-start: 1px solid var(--rule);
+  }
+
+  @media (min-width: 46rem) {
+    .ledger-cell {
+      padding-block: 1.35rem;
+      padding-inline: 1.5rem;
+      border-block-start: 0;
+      border-inline-start: 1px solid var(--rule);
+    }
+
+    .ledger-cell:first-child {
+      padding-inline-start: 0;
+      border-inline-start: 0;
+    }
+
+    .ledger-cell:last-child {
+      padding-inline-end: 0;
+    }
+
+    .ledger-cell:nth-child(n + 3) {
+      border-block-start: 0;
+    }
+
+    .ledger-cell:nth-child(even) {
+      padding-inline: 1.5rem;
+    }
+  }
+
+  .ledger-value {
+    display: block;
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(1.65rem, 1.4rem + 0.8vw, 2.05rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+  }
+
+  .ledger-label {
+    display: block;
+    margin-block-start: 0.35rem;
+    font-size: 0.8125rem;
+    line-height: 1.4;
+    color: var(--muted);
+  }
+
+  /* =====================================================================
+     SECTIONS
+     ===================================================================== */
+  .section {
+    padding-block: clamp(2.75rem, 5.5vw, 4.25rem);
+    border-top: 1px solid var(--rule);
+  }
+
+  .section.no-top-rule {
+    border-top: 0;
+  }
+
+  .section-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    margin-block-end: 1.75rem;
+  }
+
+  .section-title-group {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+  }
+
+  .section-index {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .section-title {
+    margin: 0;
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(1.5rem, 1.3rem + 0.7vw, 1.95rem);
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+    color: var(--ink);
+  }
+
+  .section-action {
+    appearance: none;
+    background: none;
+    border: 0;
+    padding: 0;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--muted);
+    cursor: pointer;
+    text-decoration: underline;
+    text-decoration-color: var(--rule-strong);
+    text-underline-offset: 0.25em;
+    transition: color 0.18s var(--ease), text-decoration-color 0.18s var(--ease);
+  }
+
+  .section-action:hover {
+    color: var(--ink);
+    text-decoration-color: currentColor;
+  }
+
+  [command="--toggle-all"][aria-expanded="true"] .expand,
+  [command="--toggle-all"][aria-expanded="false"] .collapse,
+  .section-action[data-toggle-all][aria-expanded="true"] .expand,
+  .section-action[data-toggle-all][aria-expanded="false"] .collapse {
+    display: none;
+  }
+
+  /* =====================================================================
+     EXPERIENCE — QUIET INDEX + NATIVE <DETAILS> + SIDENOTES
+     ===================================================================== */
+  .exp-list {
+    border-top: 1px solid var(--rule);
+  }
+
+  .exp-row {
+    border-bottom: 1px solid var(--rule);
+    transition: opacity 0.22s var(--ease);
+  }
+
+  /* Focus-dimming hover on pointer devices */
+  @media (hover: hover) {
+    .exp-list:has(.exp-row:hover) .exp-row:not(:hover) {
+      opacity: 0.48;
+    }
+  }
+
+  .exp-item > summary {
+    list-style: none;
+    cursor: pointer;
+    padding-block: 1.15rem;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 0.65rem;
+    align-items: baseline;
+  }
+
+  .exp-item > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  /* Custom rotated chevron directly beside label text */
+  .exp-item > summary::before {
+    content: "";
+    inline-size: 0.7rem;
+    block-size: 0.7rem;
+    flex-shrink: 0;
+    align-self: center;
+    background-color: var(--muted);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.25L6 7.75l3.5-3.5' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center / contain;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.25L6 7.75l3.5-3.5' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center / contain;
+    rotate: -90deg;
+  }
+
+  .exp-item[open] > summary::before {
+    rotate: 0deg;
+    background-color: var(--accent);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .exp-item > summary::before {
+      transition: rotate 0.2s var(--ease), background-color 0.2s var(--ease);
+    }
+  }
+
+  .exp-summary-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.15rem 1rem;
+    align-items: baseline;
+  }
+
+  @media (min-width: 40rem) {
+    .exp-summary-body {
+      grid-template-columns: minmax(7.75rem, 10.5rem) minmax(0, 1fr) auto;
+    }
+  }
+
+  .exp-company {
+    font-weight: 600;
+    font-size: 0.96875rem;
+    color: var(--ink);
+  }
+
+  .exp-role {
+    font-size: 0.9375rem;
+    color: var(--muted);
+  }
+
+  .exp-dates {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--subtle);
+    white-space: nowrap;
+  }
+
+  /* Progressive-enhancement smooth slide for native <details> */
+  .exp-item::details-content {
+    interpolate-size: allow-keywords;
+    overflow: clip;
+    contain: layout;
+  }
+
+  .exp-item:not([open])::details-content {
+    block-size: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .exp-item::details-content {
+      transition: block-size, content-visibility, display;
+      transition-duration: 0.28s;
+      transition-timing-function: var(--ease);
+      transition-behavior: allow-discrete;
+    }
+  }
+
+  .exp-panel {
+    padding-block: 0.15rem 1.45rem;
+    padding-inline-start: 1.35rem;
+  }
+
+  .exp-location {
+    margin: 0 0 0.85rem;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--subtle);
+  }
+
+  .exp-bullets {
+    margin: 0;
+    padding-inline-start: 1.1rem;
+    max-inline-size: 62ch;
+    color: var(--ink);
+    font-size: 0.9375rem;
+    line-height: 1.62;
+  }
+
+  .exp-bullets li + li {
+    margin-block-start: 0.48rem;
+  }
+
+  .exp-bullets li::marker {
+    color: var(--subtle);
+  }
+
+  .exp-sidenote-inline {
+    margin-block-start: 1rem;
+    padding-inline-start: 0.9rem;
+    border-inline-start: 2px solid var(--rule-strong);
+    font-size: 0.8125rem;
+    line-height: 1.55;
+    color: var(--muted);
+    max-inline-size: 56ch;
+    text-wrap: pretty;
+  }
+
+  .sidenote-num {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--accent);
+    margin-inline-end: 0.25rem;
+  }
+
+  .exp-sidenote-margin {
+    display: none;
+  }
+
+  @media (min-width: 64rem) {
+    .exp-sidenote-inline {
+      display: none;
+    }
+
+    .exp-sidenote-margin {
+      display: block;
+      padding-block: 1.25rem;
+      font-size: 0.8125rem;
+      line-height: 1.55;
+      color: var(--muted);
+      text-wrap: pretty;
+    }
+
+    .exp-sidenote-margin p {
+      margin: 0;
+    }
+
+    .exp-sidenote-margin .sidenote-title {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.6875rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--subtle);
+      margin-block-end: 0.3rem;
+    }
+  }
+
+  /* =====================================================================
+     SELECTED SYSTEMS — INTERACTIVE BEFORE / AFTER MONOCHROME SCHEMATICS
+     ===================================================================== */
+  .system-study {
+    padding-block: 1.75rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .system-study:first-of-type {
+    padding-block-start: 0.5rem;
+    border-top: 0;
+  }
+
+  .system-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    justify-items: start;
+    gap: 0.75rem 1.25rem;
+    margin-block-end: 1.15rem;
+  }
+
+  @media (min-width: 38rem) {
+    .system-head {
+      grid-template-columns: minmax(0, 1fr) auto;
+      justify-items: stretch;
+    }
+  }
+
+  .system-title {
+    margin: 0;
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(1.2rem, 1.1rem + 0.35vw, 1.4rem);
+    line-height: 1.25;
+    color: var(--ink);
+  }
+
+  .system-stack {
+    margin: 0.28rem 0 0;
+    font-family: var(--mono);
+    font-size: 0.725rem;
+    color: var(--subtle);
+    letter-spacing: 0.01em;
+  }
+
+  .segmented {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--rule-strong);
+    border-radius: 3px;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+
+  .segmented button {
+    appearance: none;
+    background: transparent;
+    border: 0;
+    padding: 0.32rem 0.75rem;
+    font-family: var(--mono);
+    font-size: 0.725rem;
+    letter-spacing: 0.02em;
+    color: var(--muted);
+    cursor: pointer;
+    transition: background-color 0.16s var(--ease), color 0.16s var(--ease);
+  }
+
+  .segmented button + button {
+    border-inline-start: 1px solid var(--rule-strong);
+  }
+
+  .segmented button:hover:not([aria-pressed="true"]) {
+    color: var(--ink);
+    background-color: var(--surface);
+  }
+
+  .segmented button[aria-pressed="true"] {
+    background-color: var(--ink);
+    color: var(--bg);
+  }
+
+  .schematic-frame {
+    margin: 0;
+    border: 1px solid var(--rule);
+    background-color: var(--surface);
+    padding: clamp(0.85rem, 2.2vw, 1.35rem);
+  }
+
+  .schematic-viewport {
+    inline-size: 100%;
+    overflow-x: auto;
+  }
+
+  .schematic-svg {
+    display: block;
+    inline-size: 100%;
+    min-inline-size: 32rem;
+    block-size: auto;
+    color: var(--ink);
+  }
+
+  /* Toggle states inside inline SVGs */
+  .schematic-frame[data-state="before"] .state-after {
+    display: none;
+  }
+
+  .schematic-frame[data-state="after"] .state-before {
+    display: none;
+  }
+
+  .schematic-caption {
+    margin-block-start: 0.9rem;
+    padding-block-start: 0.75rem;
+    border-top: 1px dashed var(--rule-strong);
+    font-size: 0.875rem;
+    line-height: 1.55;
+    color: var(--muted);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+  }
+
+  .schematic-caption strong {
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  .schematic-outcome {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+
+  /* SVG semantic classes */
+  .svg-box {
+    fill: var(--bg);
+    stroke: currentColor;
+    stroke-width: 1;
+  }
+
+  .svg-box-accent {
+    fill: var(--bg);
+    stroke: var(--accent);
+    stroke-width: 1.25;
+  }
+
+  .svg-box-muted {
+    fill: transparent;
+    stroke: currentColor;
+    stroke-width: 1;
+    stroke-dasharray: 4 3;
+    opacity: 0.65;
+  }
+
+  .svg-line {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1;
+    opacity: 0.75;
+  }
+
+  .svg-line-accent {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 1.25;
+  }
+
+  .svg-line-dashed {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1;
+    stroke-dasharray: 4 3;
+    opacity: 0.55;
+  }
+
+  .svg-title {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 10.5px;
+    font-weight: 500;
+    fill: var(--ink);
+  }
+
+  .svg-sub {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 9px;
+    fill: var(--muted);
+  }
+
+  .svg-kicker {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 8.5px;
+    letter-spacing: 0.08em;
+    fill: var(--accent);
+  }
+
+  .svg-kicker-muted {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 8.5px;
+    letter-spacing: 0.08em;
+    fill: var(--subtle);
+  }
+
+  .also-shipped {
+    margin-block-start: 0.5rem;
+    padding-block-start: 1.35rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .also-label {
+    margin: 0 0 0.75rem;
+    font-family: var(--mono);
+    font-size: 0.725rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--subtle);
+  }
+
+  .also-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.25rem 1.25rem;
+    padding-block: 0.65rem;
+    border-top: 1px solid var(--rule);
+    font-size: 0.9rem;
+    align-items: baseline;
+  }
+
+  @media (min-width: 44rem) {
+    .also-row {
+      grid-template-columns: minmax(11rem, 13.5rem) minmax(0, 1fr) auto;
+    }
+  }
+
+  .also-name {
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .also-desc {
+    color: var(--muted);
+  }
+
+  .also-metric {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+
+  /* =====================================================================
+     PRINCIPLES & CAPABILITIES
+     ===================================================================== */
+  .principles-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    counter-reset: principle;
+  }
+
+  .principles-list li {
+    counter-increment: principle;
+    padding-block: 1rem;
+    border-top: 1px solid var(--rule);
+    display: grid;
+    grid-template-columns: 2.25rem minmax(0, 1fr);
+    gap: 0.75rem;
+    align-items: baseline;
+  }
+
+  .principles-list li:last-child {
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .principles-list li::before {
+    content: "0" counter(principle);
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--subtle);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .principle-body {
+    margin: 0;
+    font-size: 0.9375rem;
+    line-height: 1.65;
+    color: var(--muted);
+    max-inline-size: 60ch;
+    text-wrap: pretty;
+  }
+
+  .principle-body strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .cap-heading {
+    margin: 2.75rem 0 0.9rem;
+    font-family: var(--mono);
+    font-size: 0.725rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--subtle);
+  }
+
+  .cap-list {
+    margin: 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .cap-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.2rem 1.5rem;
+    padding-block: 0.75rem;
+    border-bottom: 1px solid var(--rule);
+    align-items: baseline;
+  }
+
+  @media (min-width: 38rem) {
+    .cap-row {
+      grid-template-columns: 12.5rem minmax(0, 1fr);
+    }
+  }
+
+  .cap-row dt {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--ink);
+  }
+
+  .cap-row dd {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+
+  /* =====================================================================
+     CONTACT & COLOPHON
+     ===================================================================== */
+  .contact-lead {
+    margin: 0 0 1.4rem;
+    max-inline-size: 56ch;
+    font-size: 0.96875rem;
+    color: var(--muted);
+    text-wrap: pretty;
+  }
+
+  .contact-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .contact-list li {
+    border-bottom: 1px solid var(--rule);
+    padding-block: 0.85rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.35rem 1rem;
+  }
+
+  .contact-label {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--subtle);
+    min-inline-size: 6rem;
+  }
+
+  .contact-value {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.45rem 1rem;
+    font-size: 0.9375rem;
+  }
+
+  .colophon {
+    padding-block: 2rem 3.25rem;
+    border-top: 1px solid var(--rule);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.6rem 2rem;
+    font-family: var(--mono);
+    font-size: 0.725rem;
+    color: var(--subtle);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .colophon-left,
+  .colophon-right {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.35rem 0.9rem;
+  }
+
+  .colophon-sep {
+    opacity: 0.5;
+  }
+
+  .kbd {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    padding: 0.05rem 0.32rem;
+    border: 1px solid var(--rule-strong);
+    border-radius: 2px;
+    color: var(--muted);
+  }
+
+  /* =====================================================================
+     PRINT STYLESHEET — CLEAN ATS-FRIENDLY RESUME ON CMD/CTRL+P
+     ===================================================================== */
+  @page {
+    margin: 0.55in 0.6in;
+  }
+
+  @media print {
+    :root {
+      color-scheme: light !important;
+      --bg: #ffffff !important;
+      --surface: #f7f7f5 !important;
+      --ink: #111111 !important;
+      --muted: #444444 !important;
+      --subtle: #666666 !important;
+      --rule: #d4d4d0 !important;
+      --rule-strong: #999995 !important;
+      --accent: #111111 !important;
+    }
+
+    html, body {
+      background: #ffffff !important;
+      color: #111111 !important;
+      font-size: 9.5pt;
+      line-height: 1.42;
+      min-block-size: auto;
+    }
+
+    body::before,
+    .skip-link,
+    .header-right,
+    .hero-actions,
+    .section-action,
+    .segmented,
+    .copy-inline-btn,
+    .colophon-right {
+      display: none !important;
+    }
+
+    .page {
+      max-inline-size: 100%;
+      padding: 0;
+    }
+
+    .grid {
+      display: block !important;
+    }
+
+    .site-header {
+      padding-block: 0 0.5rem;
+      border-bottom: 1px solid #111111;
+    }
+
+    .hero {
+      padding-block: 0.9rem 0.75rem;
+    }
+
+    .hero-name {
+      font-size: 20pt;
+    }
+
+    .hero-subtitle {
+      font-size: 10.5pt;
+      margin-block-start: 0.2rem;
+    }
+
+    .hero-bio {
+      margin-block-start: 0.55rem;
+      font-size: 9.2pt;
+    }
+
+    .hero-status {
+      margin-block-start: 0.35rem;
+    }
+
+    .hero-aside,
+    .exp-sidenote-margin {
+      display: none !important;
+    }
+
+    .exp-sidenote-inline {
+      display: block !important;
+      margin-block-start: 0.35rem;
+      font-size: 8.2pt;
+      padding-inline-start: 0.55rem;
+    }
+
+    .ledger {
+      margin-block-start: 0.75rem;
+      grid-template-columns: repeat(4, 1fr) !important;
+    }
+
+    .ledger-cell {
+      padding-block: 0.45rem !important;
+      padding-inline: 0.6rem !important;
+      border-block-start: 0 !important;
+      border-inline-start: 1px solid #d4d4d0 !important;
+    }
+
+    .ledger-cell:first-child {
+      padding-inline-start: 0 !important;
+      border-inline-start: 0 !important;
+    }
+
+    .ledger-value {
+      font-size: 13pt;
+    }
+
+    .ledger-label {
+      font-size: 7.8pt;
+      margin-block-start: 0.1rem;
+    }
+
+    .section {
+      padding-block: 0.9rem;
+    }
+
+    .section-header {
+      margin-block-end: 0.6rem;
+    }
+
+    .section-title {
+      font-size: 13pt;
+    }
+
+    .exp-item > summary {
+      padding-block: 0.45rem 0.2rem;
+    }
+
+    .exp-item > summary::before {
+      display: none;
+    }
+
+    .exp-item::details-content {
+      block-size: auto !important;
+      content-visibility: visible !important;
+    }
+
+    .exp-panel {
+      padding-inline-start: 0;
+      padding-block: 0.1rem 0.55rem;
+    }
+
+    .exp-location {
+      margin-block-end: 0.25rem;
+    }
+
+    .exp-bullets {
+      font-size: 8.8pt;
+      line-height: 1.38;
+    }
+
+    .exp-bullets li + li {
+      margin-block-start: 0.18rem;
+    }
+
+    .exp-row,
+    .system-study,
+    .schematic-frame,
+    .principles-list li,
+    .cap-row {
+      break-inside: avoid;
+      opacity: 1 !important;
+    }
+
+    .system-study {
+      padding-block: 0.65rem;
+    }
+
+    .schematic-frame {
+      padding: 0.5rem;
+      background: #ffffff !important;
+    }
+
+    .schematic-svg {
+      min-inline-size: 0;
+    }
+
+    .principles-list li {
+      padding-block: 0.4rem;
+    }
+
+    .cap-heading {
+      margin-block: 0.9rem 0.35rem;
+    }
+
+    .cap-row {
+      padding-block: 0.32rem;
+    }
+
+    .contact-list li {
+      padding-block: 0.3rem;
+    }
+
+    .colophon {
+      padding-block: 0.6rem 0;
+    }
+
+    a {
+      text-decoration: none !important;
+    }
   }
 </style>
 </head>
 <body>
-  <canvas id="field" aria-hidden="true"></canvas>
-  <div class="scrim" aria-hidden="true"></div>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="topbar">
-    <span class="brand">SHUBHAM<b>.SH</b></span>
-    <nav>
-      <a href="#experience">Experience</a>
-      <a href="#work">Work</a>
-      <a href="#skills">Skills</a>
-      <a href="#impact">Impact</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </header>
+  <div class="page">
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Shubham Sharma home">
+        <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true" fill="none">
+          <rect x="1.5" y="1.5" width="21" height="21" rx="2" stroke="currentColor" stroke-width="1.25"/>
+          <path d="M14.8 8.3C14.1 7.4 13 6.9 11.4 6.9c-2 0-3.2 1-3.2 2.4 0 3.2 6.8 1.5 6.8 5.2 0 1.6-1.4 2.7-3.6 2.7-1.7 0-2.9-.6-3.7-1.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          <circle class="brand-dot" cx="17.8" cy="16.4" r="1.35" fill="var(--accent)"/>
+        </svg>
+        <span>Shubham Sharma</span>
+      </a>
 
-  <main class="wrap">
-    <section class="hero">
-      <div class="kicker">Portfolio</div>
-      <h1><span class="decrypt" data-text="SHUBHAM SHARMA">SHUBHAM SHARMA</span></h1>
-      <p class="role"><b>Manager — Cloud Engineering</b> · Kubernetes · SRE · Automation · 5.5+ yrs</p>
-      <p class="intro">Cloud engineering leader designing and automating multi-cloud deployments across AWS, GCP, and Azure — platform reliability, GitOps, and cost performance at scale.</p>
-      <div class="availability">● Open to Staff / Principal Platform roles</div>
-    </section>
+      <div class="header-right">
+        <nav class="site-nav" aria-label="Primary">
+          <a href="#experience">Experience</a>
+          <a href="#systems">Systems</a>
+          <a href="#principles">Principles</a>
+          <a href="#contact">Contact</a>
+        </nav>
 
-    <!-- EXPERIENCE -->
-    <section class="sec" id="experience">
-      <div class="sec-head"><span class="idx">01</span><h2 class="reveal decrypt" data-text="Experience">Experience</h2></div>
-      <div class="timeline">
-        <div class="job reveal" tabindex="0">
-          <h3>Manager — Cloud Engineering</h3>
-          <div class="meta">Sprinklr · Gurugram / Hybrid · 09/2023 — Present</div>
-          <ul>
-            <li>Led the Kubernetes team managing 100+ clusters across AWS, GCP, and Azure.</li>
-            <li>Automated the Kubernetes upgrade process with custom automations.</li>
-            <li>Achieved 90% faster query times while ingesting 50M+ time series.</li>
-            <li>Built a custom VPA controller to scale Kubernetes deployment resources.</li>
-            <li>Reduced run rate by 20% through cost-optimization initiatives.</li>
-          </ul>
-        </div>
-        <div class="job reveal" tabindex="0">
-          <h3>DevOps Engineer (SDE-2)</h3>
-          <div class="meta">SAVii · Remote · 03/2022 — 09/2023</div>
-          <ul>
-            <li>Cost reduction of over 40% while serving 2 million daily requests.</li>
-            <li>Cut deployment job creation time from 2–3 hours to 15–20 minutes.</li>
-            <li>API gateway implementation driving a 50–60% drop in average latency.</li>
-            <li>Reduced error rates by 80% through proactive monitoring and alerts.</li>
-            <li>Integrated security into CI/CD for ISO/IEC 27001 compliance.</li>
-          </ul>
-        </div>
-        <div class="job reveal" tabindex="0">
-          <h3>Associate IT — DevOps</h3>
-          <div class="meta">Unthinkable Solutions · Gurugram · 01/2020 — 03/2022</div>
-          <ul>
-            <li>Designed cloud-based (AWS/GCP) and on-prem solutions for multiple orgs.</li>
-            <li>Migrated a monolithic app to AWS Cloud with a microservice architecture.</li>
-            <li>Kubernetes-based workflow pipelines for 50+ ETL processes.</li>
-            <li>Slashed benchmarking time from 6 hours to under 30 minutes with Airflow.</li>
-          </ul>
-        </div>
+        <button class="theme-toggle" id="theme-toggle" type="button" title="Toggle color scheme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+          <span class="sr-only label-dark">Switch to dark theme</span>
+          <span class="sr-only label-light">Switch to light theme</span>
+        </button>
       </div>
-    </section>
+    </header>
 
-    <!-- WORK -->
-    <section class="sec" id="work">
-      <div class="sec-head"><span class="idx">02</span><h2 class="reveal decrypt" data-text="Selected Work">Selected Work</h2></div>
-      <div class="grid">
-        <div class="proj reveal">
-          <div class="top"><h3>Multi-Cloud K8s Management</h3><span class="badge">Production</span></div>
-          <p>Led management of 100+ Kubernetes clusters across AWS, GCP, and Azure with automated upgrades and custom VPA controllers.</p>
-          <div class="metrics"><div><b>100+</b><span>Clusters</span></div><div><b>90%</b><span>Faster Queries</span></div><div><b>3</b><span>Providers</span></div></div>
-          <div class="tags"><span>Kubernetes</span><span>AWS EKS</span><span>GCP GKE</span><span>Azure AKS</span><span>Terraform</span></div>
+    <main id="main">
+      <!-- HERO -->
+      <section class="hero" id="top" aria-labelledby="hero-name">
+        <div class="grid">
+          <div class="main-col">
+            <h1 class="hero-name" id="hero-name">Shubham Sharma</h1>
+            <p class="hero-subtitle">Cloud Engineering Manager &mdash; Kubernetes, SRE &amp; Multi-Cloud Infrastructure</p>
+            <p class="hero-bio">
+              I lead platform and cloud engineering teams running production systems across AWS, GCP, and Azure.
+              Over the past 5.5+ years I have focused on fleet automation, observability at scale, GitOps delivery, and turning cloud spend into predictable unit economics.
+            </p>
+            <p class="hero-status">Open to Staff &amp; Principal Platform conversations &middot; Gurugram, India</p>
+
+            <div class="hero-actions">
+              <button type="button" class="action-btn" data-copy-email>
+                <span class="ink-link">dikshits409@gmail.com</span>
+                <span class="copy-feedback" aria-live="polite"></span>
+              </button>
+              <a class="ink-link" href="https://github.com/shubhamsharmadvlpr" target="_blank" rel="noopener">GitHub <span aria-hidden="true">&#8599;</span></a>
+              <a class="ink-link" href="https://www.linkedin.com/in/shubham-sharma-devops/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">&#8599;</span></a>
+              <button type="button" class="action-btn ink-link" id="print-btn">Print / PDF</button>
+            </div>
+          </div>
+
+          <aside class="side-col hero-aside" aria-label="Reading note">
+            <span class="hero-aside-label">Field Note</span>
+            <p>
+              Most infrastructure portfolios list tools. I tried to document the tradeoffs, bottlenecks, and architecture shifts behind the numbers instead.
+            </p>
+          </aside>
+
+          <div class="full-col ledger" aria-label="Selected outcomes">
+            <div class="ledger-cell">
+              <span class="ledger-value">100+</span>
+              <span class="ledger-label">Multi-cloud Kubernetes clusters managed</span>
+            </div>
+            <div class="ledger-cell">
+              <span class="ledger-value">50M+</span>
+              <span class="ledger-label">Time series ingested, 90% faster queries</span>
+            </div>
+            <div class="ledger-cell">
+              <span class="ledger-value">40%</span>
+              <span class="ledger-label">Cloud spend reduced at SAVii</span>
+            </div>
+            <div class="ledger-cell">
+              <span class="ledger-value">2M+</span>
+              <span class="ledger-label">Daily requests served in production</span>
+            </div>
+          </div>
         </div>
-        <div class="proj reveal">
-          <div class="top"><h3>GitOps Automation Framework</h3><span class="badge">Active</span></div>
-          <p>Streamlined job provisioning following GitOps practices, dramatically reducing deployment times.</p>
-          <div class="metrics"><div><b>20min</b><span>Deploy Time</span></div><div><b>90%</b><span>Time Saved</span></div><div><b>0</b><span>Manual Errors</span></div></div>
-          <div class="tags"><span>GitOps</span><span>Terraform</span><span>Ansible</span><span>Jenkins</span><span>ArgoCD</span></div>
+      </section>
+
+      <!-- EXPERIENCE -->
+      <section class="section no-top-rule" id="experience" aria-labelledby="experience-heading">
+        <div class="grid">
+          <div class="main-col">
+            <div class="section-header">
+              <div class="section-title-group">
+                <span class="section-index">01</span>
+                <h2 class="section-title" id="experience-heading">Experience</h2>
+              </div>
+              <button type="button" class="section-action" id="toggle-all-exp" commandfor="exp-accordion" command="--toggle-all" aria-expanded="false">
+                <span class="expand">Expand all</span>
+                <span class="collapse">Collapse all</span>
+              </button>
+            </div>
+          </div>
         </div>
-        <div class="proj reveal">
-          <div class="top"><h3>Secure CI/CD Pipeline</h3><span class="badge">Compliant</span></div>
-          <p>Integrated comprehensive security and auditing practices into CI/CD pipelines for regulatory compliance.</p>
-          <div class="metrics"><div><b>80%</b><span>Error Reduction</span></div><div><b>ISO</b><span>27001</span></div><div><b>100%</b><span>Scanned</span></div></div>
-          <div class="tags"><span>Jenkins</span><span>GitHub Actions</span><span>SonarQube</span><span>Trivy</span><span>Zap</span></div>
+
+        <div class="exp-list" id="exp-accordion">
+          <!-- Sprinklr -->
+          <div class="grid exp-row">
+            <details class="exp-item main-col" open>
+              <summary>
+                <span class="exp-summary-body">
+                  <span class="exp-company">Sprinklr</span>
+                  <span class="exp-role">Manager &mdash; Cloud Engineering</span>
+                  <span class="exp-dates">09/2023 &mdash; Present</span>
+                </span>
+              </summary>
+              <div class="exp-panel">
+                <p class="exp-location">Gurugram / Hybrid</p>
+                <ul class="exp-bullets">
+                  <li>Led the Kubernetes team managing 100+ clusters across AWS, GCP, and Azure.</li>
+                  <li>Automated the Kubernetes upgrade process with custom automations.</li>
+                  <li>Achieved 90% faster query times while ingesting 50M+ time series.</li>
+                  <li>Built a custom VPA controller to scale Kubernetes deployment resources.</li>
+                  <li>Reduced run rate by 20% through cost-optimization initiatives.</li>
+                </ul>
+                <aside class="exp-sidenote-inline">
+                  <span class="sidenote-num">Note 1.</span>
+                  Standardizing upgrades and resource right-sizing across EKS, GKE, and AKS mattered more than chasing cloud-specific abstractions; a custom VPA controller let us patch requests safely without disruptive eviction loops.
+                </aside>
+              </div>
+            </details>
+            <aside class="side-col exp-sidenote-margin">
+              <span class="sidenote-title"><span class="sidenote-num">01</span> Margin Note</span>
+              <p>
+                Standardizing upgrades and right-sizing across EKS, GKE, and AKS mattered more than chasing cloud-specific abstractions; a custom VPA controller let us adjust requests safely without eviction loops.
+              </p>
+            </aside>
+          </div>
+
+          <!-- SAVii -->
+          <div class="grid exp-row">
+            <details class="exp-item main-col">
+              <summary>
+                <span class="exp-summary-body">
+                  <span class="exp-company">SAVii</span>
+                  <span class="exp-role">DevOps Engineer (SDE-2)</span>
+                  <span class="exp-dates">03/2022 &mdash; 09/2023</span>
+                </span>
+              </summary>
+              <div class="exp-panel">
+                <p class="exp-location">Remote</p>
+                <ul class="exp-bullets">
+                  <li>Cost reduction of over 40% while serving 2 million daily requests.</li>
+                  <li>Cut deployment job creation time from 2&ndash;3 hours to 15&ndash;20 minutes.</li>
+                  <li>API gateway implementation driving a 50&ndash;60% drop in average latency.</li>
+                  <li>Reduced error rates by 80% through proactive monitoring and alerts.</li>
+                  <li>Integrated security into CI/CD for ISO/IEC 27001 compliance.</li>
+                </ul>
+                <aside class="exp-sidenote-inline">
+                  <span class="sidenote-num">Note 2.</span>
+                  Treating ISO/IEC 27001 evidence as an automated CI output (SonarQube, Trivy, ZAP gates on every pipeline) removed the manual audit scramble before releases.
+                </aside>
+              </div>
+            </details>
+            <aside class="side-col exp-sidenote-margin">
+              <span class="sidenote-title"><span class="sidenote-num">02</span> Margin Note</span>
+              <p>
+                Treating ISO/IEC 27001 checks as an automated CI gate (SonarQube, Trivy, and ZAP on every pipeline) replaced manual pre-release audit checklists with reproducible build evidence.
+              </p>
+            </aside>
+          </div>
+
+          <!-- Unthinkable Solutions -->
+          <div class="grid exp-row">
+            <details class="exp-item main-col">
+              <summary>
+                <span class="exp-summary-body">
+                  <span class="exp-company">Unthinkable Solutions</span>
+                  <span class="exp-role">Associate IT &mdash; DevOps</span>
+                  <span class="exp-dates">01/2020 &mdash; 03/2022</span>
+                </span>
+              </summary>
+              <div class="exp-panel">
+                <p class="exp-location">Gurugram</p>
+                <ul class="exp-bullets">
+                  <li>Designed cloud-based (AWS/GCP) and on-prem solutions for multiple orgs.</li>
+                  <li>Migrated a monolithic app to AWS Cloud with a microservice architecture.</li>
+                  <li>Kubernetes-based workflow pipelines for 50+ ETL processes.</li>
+                  <li>Slashed benchmarking time from 6 hours to under 30 minutes with Airflow.</li>
+                </ul>
+              </div>
+            </details>
+          </div>
         </div>
-        <div class="proj reveal">
-          <div class="top"><h3>Cost Optimization &amp; Performance</h3><span class="badge">Optimized</span></div>
-          <p>Comprehensive monitoring and cost optimization across multi-cloud environments.</p>
-          <div class="metrics"><div><b>40%</b><span>Cost Saved</span></div><div><b>2M+</b><span>Daily Req</span></div><div><b>60%</b><span>Latency ↓</span></div></div>
-          <div class="tags"><span>Prometheus</span><span>Grafana</span><span>Datadog</span><span>Kong</span><span>Spot</span></div>
+      </section>
+
+      <!-- SELECTED SYSTEMS -->
+      <section class="section" id="systems" aria-labelledby="systems-heading">
+        <div class="grid">
+          <div class="main-col">
+            <div class="section-header">
+              <div class="section-title-group">
+                <span class="section-index">02</span>
+                <h2 class="section-title" id="systems-heading">Selected Systems</h2>
+              </div>
+            </div>
+
+            <!-- Study 1 -->
+            <article class="system-study">
+              <div class="system-head">
+                <div>
+                  <h3 class="system-title">Multi-Cloud Kubernetes Fleet &amp; Custom VPA</h3>
+                  <p class="system-stack">AWS EKS &middot; GCP GKE &middot; Azure AKS &middot; Terraform &middot; Prometheus</p>
+                </div>
+                <div class="segmented" role="group" aria-label="Architecture view for Multi-Cloud Kubernetes Fleet">
+                  <button type="button" data-diagram="fleet" data-view="before" aria-pressed="false">Before</button>
+                  <button type="button" data-diagram="fleet" data-view="after" aria-pressed="true">After</button>
+                </div>
+              </div>
+
+              <figure class="schematic-frame" id="diagram-fleet" data-state="after">
+                <div class="schematic-viewport">
+                  <svg class="schematic-svg" viewBox="0 0 640 190" role="img" aria-labelledby="fleet-svg-title">
+                    <title id="fleet-svg-title">Before and after schematic of Multi-Cloud Kubernetes fleet automation and observability pipeline</title>
+                    <defs>
+                      <marker id="arrow-ink" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                        <path d="M1 1.5L6.5 4L1 6.5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                      </marker>
+                      <marker id="arrow-accent" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                        <path d="M1 1.5L6.5 4L1 6.5" fill="none" stroke="var(--accent)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+                      </marker>
+                    </defs>
+
+                    <!-- BEFORE -->
+                    <g class="state-before">
+                      <text x="16" y="22" class="svg-kicker-muted">LEGACY STATE &middot; FRAGMENTED OPERATIONS</text>
+
+                      <rect x="16" y="42" width="136" height="62" rx="2" class="svg-box-muted"/>
+                      <text x="28" y="66" class="svg-title">Manual Upgrades</text>
+                      <text x="28" y="83" class="svg-sub">per-cluster runbooks</text>
+                      <text x="28" y="96" class="svg-sub">EKS / GKE / AKS drift</text>
+
+                      <rect x="176" y="42" width="144" height="62" rx="2" class="svg-box-muted"/>
+                      <text x="188" y="66" class="svg-title">100+ Static Clusters</text>
+                      <text x="188" y="83" class="svg-sub">oversized CPU/mem</text>
+                      <text x="188" y="96" class="svg-sub">fixed requests</text>
+
+                      <rect x="344" y="42" width="136" height="62" rx="2" class="svg-box-muted"/>
+                      <text x="356" y="66" class="svg-title">Siloed Metrics</text>
+                      <text x="356" y="83" class="svg-sub">high cardinality</text>
+                      <text x="356" y="96" class="svg-sub">slow ad-hoc queries</text>
+
+                      <rect x="504" y="42" width="120" height="62" rx="2" class="svg-box-muted"/>
+                      <text x="516" y="66" class="svg-title">Cost Overrun</text>
+                      <text x="516" y="83" class="svg-sub">idle capacity</text>
+                      <text x="516" y="96" class="svg-sub">reactive scaling</text>
+
+                      <line x1="152" y1="73" x2="174" y2="73" class="svg-line-dashed" marker-end="url(#arrow-ink)"/>
+                      <line x1="320" y1="73" x2="342" y2="73" class="svg-line-dashed" marker-end="url(#arrow-ink)"/>
+                      <line x1="480" y1="73" x2="502" y2="73" class="svg-line-dashed" marker-end="url(#arrow-ink)"/>
+
+                      <line x1="16" y1="138" x2="624" y2="138" stroke="var(--rule-strong)" stroke-width="1"/>
+                      <text x="16" y="160" class="svg-sub">Bottleneck: upgrade windows required manual coordination, static pod sizing inflated cloud run rate,</text>
+                      <text x="16" y="175" class="svg-sub">and querying 50M+ active time series stalled incident triage across providers.</text>
+                    </g>
+
+                    <!-- AFTER -->
+                    <g class="state-after">
+                      <text x="16" y="22" class="svg-kicker">AUTOMATED FLEET &middot; CONTINUOUS RIGHT-SIZING</text>
+
+                      <rect x="16" y="40" width="142" height="66" rx="2" class="svg-box-accent"/>
+                      <text x="28" y="63" class="svg-title">Upgrade Automation</text>
+                      <text x="28" y="80" class="svg-sub">custom orchestration</text>
+                      <text x="28" y="94" class="svg-sub">EKS &middot; GKE &middot; AKS</text>
+
+                      <rect x="184" y="40" width="148" height="66" rx="2" class="svg-box"/>
+                      <text x="196" y="63" class="svg-title">100+ K8s Clusters</text>
+                      <text x="196" y="80" class="svg-sub">Terraform baselines</text>
+                      <text x="196" y="94" class="svg-sub">3 cloud providers</text>
+
+                      <rect x="358" y="40" width="132" height="66" rx="2" class="svg-box-accent"/>
+                      <text x="370" y="63" class="svg-title">Custom VPA</text>
+                      <text x="370" y="80" class="svg-sub">resource controller</text>
+                      <text x="370" y="94" class="svg-sub">deployment right-size</text>
+
+                      <rect x="514" y="40" width="110" height="66" rx="2" class="svg-box"/>
+                      <text x="526" y="63" class="svg-title">Metrics Tier</text>
+                      <text x="526" y="80" class="svg-sub">50M+ time series</text>
+                      <text x="526" y="94" class="svg-sub">90% faster query</text>
+
+                      <line x1="158" y1="73" x2="182" y2="73" class="svg-line-accent" marker-end="url(#arrow-accent)"/>
+                      <line x1="332" y1="73" x2="356" y2="73" class="svg-line-accent" marker-end="url(#arrow-accent)"/>
+                      <line x1="490" y1="73" x2="512" y2="73" class="svg-line" marker-end="url(#arrow-ink)"/>
+
+                      <!-- Feedback loop -->
+                      <path d="M569 106 L569 130 L424 130 L424 108" class="svg-line-accent" marker-end="url(#arrow-accent)"/>
+                      <text x="454" y="124" class="svg-kicker">TELEMETRY LOOP</text>
+
+                      <line x1="16" y1="150" x2="624" y2="150" stroke="var(--rule-strong)" stroke-width="1"/>
+                      <text x="16" y="170" class="svg-sub">Outcome: unified fleet upgrades, automated deployment scaling driven by live telemetry, 20% lower run rate.</text>
+                    </g>
+                  </svg>
+                </div>
+                <figcaption class="schematic-caption">
+                  <span class="state-before"><strong>Before:</strong> Manual upgrades, static pod sizing, and fragmented multi-cloud observability slowed both delivery and incident response.</span>
+                  <span class="state-after"><strong>After:</strong> Custom upgrade automation and a VPA controller keep 100+ clusters right-sized using the unified 50M+ time-series pipeline.</span>
+                  <span class="schematic-outcome">90% faster queries &middot; &minus;20% run rate</span>
+                </figcaption>
+              </figure>
+            </article>
+
+            <!-- Study 2 -->
+            <article class="system-study">
+              <div class="system-head">
+                <div>
+                  <h3 class="system-title">GitOps Provisioning &amp; Compliant Delivery Pipeline</h3>
+                  <p class="system-stack">ArgoCD &middot; Terraform &middot; Ansible &middot; Jenkins &middot; GitHub Actions &middot; SonarQube &middot; Trivy &middot; ZAP</p>
+                </div>
+                <div class="segmented" role="group" aria-label="Architecture view for GitOps Provisioning and Compliant Delivery">
+                  <button type="button" data-diagram="gitops" data-view="before" aria-pressed="false">Before</button>
+                  <button type="button" data-diagram="gitops" data-view="after" aria-pressed="true">After</button>
+                </div>
+              </div>
+
+              <figure class="schematic-frame" id="diagram-gitops" data-state="after">
+                <div class="schematic-viewport">
+                  <svg class="schematic-svg" viewBox="0 0 640 190" role="img" aria-labelledby="gitops-svg-title">
+                    <title id="gitops-svg-title">Before and after schematic of GitOps job provisioning and ISO 27001 compliant CI/CD pipeline</title>
+                    <defs>
+                      <marker id="arrow-ink-2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                        <path d="M1 1.5L6.5 4L1 6.5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                      </marker>
+                      <marker id="arrow-accent-2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                        <path d="M1 1.5L6.5 4L1 6.5" fill="none" stroke="var(--accent)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+                      </marker>
+                    </defs>
+
+                    <!-- BEFORE -->
+                    <g class="state-before">
+                      <text x="16" y="22" class="svg-kicker-muted">LEGACY STATE &middot; TICKET-DRIVEN RELEASES</text>
+
+                      <rect x="16" y="42" width="136" height="62" rx="2" class="svg-box-muted"/>
+                      <text x="28" y="66" class="svg-title">Manual Job Setup</text>
+                      <text x="28" y="83" class="svg-sub">2&ndash;3 hrs per job</text>
+                      <text x="28" y="96" class="svg-sub">copy-pasted config</text>
+
+                      <rect x="176" y="42" width="136" height="62" rx="2" class="svg-box-muted"/>
+                      <text x="188" y="66" class="svg-title">Ad-hoc Checks</text>
+                      <text x="188" y="83" class="svg-sub">post-deploy review</text>
+                      <text x="188" y="96" class="svg-sub">manual audit trails</text>
+
+                      <rect x="336" y="42" width="140" height="62" rx="2" class="svg-box-muted"/>
+                      <text x="348" y="66" class="svg-title">Inconsistent Env</text>
+                      <text x="348" y="83" class="svg-sub">config drift</text>
+                      <text x="348" y="96" class="svg-sub">human errors</text>
+
+                      <rect x="500" y="42" width="124" height="62" rx="2" class="svg-box-muted"/>
+                      <text x="512" y="66" class="svg-title">Reactive Alerts</text>
+                      <text x="512" y="83" class="svg-sub">high error rate</text>
+                      <text x="512" y="96" class="svg-sub">slow rollback</text>
+
+                      <line x1="152" y1="73" x2="174" y2="73" class="svg-line-dashed" marker-end="url(#arrow-ink-2)"/>
+                      <line x1="312" y1="73" x2="334" y2="73" class="svg-line-dashed" marker-end="url(#arrow-ink-2)"/>
+                      <line x1="476" y1="73" x2="498" y2="73" class="svg-line-dashed" marker-end="url(#arrow-ink-2)"/>
+
+                      <line x1="16" y1="138" x2="624" y2="138" stroke="var(--rule-strong)" stroke-width="1"/>
+                      <text x="16" y="160" class="svg-sub">Bottleneck: provisioning took 2&ndash;3 hours of engineering toil, security scanning was inconsistent,</text>
+                      <text x="16" y="175" class="svg-sub">and failures surfaced to users before alerts caught them.</text>
+                    </g>
+
+                    <!-- AFTER -->
+                    <g class="state-after">
+                      <text x="16" y="22" class="svg-kicker">DECLARATIVE GITOPS &middot; SECURITY-GATED DELIVERY</text>
+
+                      <rect x="16" y="40" width="128" height="66" rx="2" class="svg-box"/>
+                      <text x="28" y="63" class="svg-title">Git Spec / PR</text>
+                      <text x="28" y="80" class="svg-sub">Terraform &middot; Ansible</text>
+                      <text x="28" y="94" class="svg-sub">15&ndash;20 min setup</text>
+
+                      <rect x="168" y="40" width="154" height="66" rx="2" class="svg-box-accent"/>
+                      <text x="180" y="63" class="svg-title">CI Security Gates</text>
+                      <text x="180" y="80" class="svg-sub">SonarQube &middot; Trivy &middot; ZAP</text>
+                      <text x="180" y="94" class="svg-sub">ISO/IEC 27001 ready</text>
+
+                      <rect x="346" y="40" width="128" height="66" rx="2" class="svg-box"/>
+                      <text x="358" y="63" class="svg-title">ArgoCD Sync</text>
+                      <text x="358" y="80" class="svg-sub">declarative rollout</text>
+                      <text x="358" y="94" class="svg-sub">0 manual errors</text>
+
+                      <rect x="498" y="40" width="126" height="66" rx="2" class="svg-box-accent"/>
+                      <text x="510" y="63" class="svg-title">Proactive SRE</text>
+                      <text x="510" y="80" class="svg-sub">alerts &amp; SLOs</text>
+                      <text x="510" y="94" class="svg-sub">&minus;80% error rates</text>
+
+                      <line x1="144" y1="73" x2="166" y2="73" class="svg-line" marker-end="url(#arrow-ink-2)"/>
+                      <line x1="322" y1="73" x2="344" y2="73" class="svg-line-accent" marker-end="url(#arrow-accent-2)"/>
+                      <line x1="474" y1="73" x2="496" y2="73" class="svg-line-accent" marker-end="url(#arrow-accent-2)"/>
+
+                      <line x1="16" y1="138" x2="624" y2="138" stroke="var(--rule-strong)" stroke-width="1"/>
+                      <text x="16" y="160" class="svg-sub">Outcome: cut job provisioning from 2&ndash;3 hrs to 15&ndash;20 min, automated compliance scanning on every merge,</text>
+                      <text x="16" y="175" class="svg-sub">and reduced production spend by 40%+ while handling 2M+ daily requests.</text>
+                    </g>
+                  </svg>
+                </div>
+                <figcaption class="schematic-caption">
+                  <span class="state-before"><strong>Before:</strong> Every new deployment job took 2&ndash;3 hours of manual setup with inconsistent security checks and reactive monitoring.</span>
+                  <span class="state-after"><strong>After:</strong> Git-declared specs flow through SonarQube, Trivy, and ZAP gates into ArgoCD syncs with proactive alerting attached.</span>
+                  <span class="schematic-outcome">2&ndash;3h &rarr; 15&ndash;20m &middot; &minus;80% errors</span>
+                </figcaption>
+              </figure>
+            </article>
+
+            <!-- Also shipped -->
+            <div class="also-shipped">
+              <p class="also-label">Also shipped</p>
+              <div class="also-row">
+                <span class="also-name">API Gateway Rollout</span>
+                <span class="also-desc">Centralized Kong gateway routing and edge tuning for high-traffic services at SAVii.</span>
+                <span class="also-metric">50&ndash;60% lower latency</span>
+              </div>
+              <div class="also-row">
+                <span class="also-name">Airflow &amp; K8s ETL Pipelines</span>
+                <span class="also-desc">Kubernetes-backed workflow orchestration for 50+ ETL jobs and monolith-to-AWS migration at Unthinkable.</span>
+                <span class="also-metric">6h &rarr; &lt;30m benchmarks</span>
+              </div>
+            </div>
+          </div>
+
+          <aside class="side-col exp-sidenote-margin" style="padding-block-start: 4.5rem;">
+            <span class="sidenote-title">Schematic Key</span>
+            <p>
+              Toggle <strong style="color: var(--ink); font-weight: 500;">Before / After</strong> on either diagram to compare the operational bottleneck with the architecture that replaced it. All diagrams adapt to dark mode and print.
+            </p>
+          </aside>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- SKILLS -->
-    <section class="sec" id="skills">
-      <div class="sec-head"><span class="idx">03</span><h2 class="reveal decrypt" data-text="Skills & Tools">Skills &amp; Tools</h2></div>
-      <div class="skills">
-        <div class="skill reveal"><h3>Cloud Platforms</h3><div class="items"><span>AWS</span><span>Azure</span><span>GCP</span></div></div>
-        <div class="skill reveal"><h3>Container Orchestration</h3><div class="items"><span>Kubernetes</span><span>Docker</span><span>EKS</span><span>GKE</span><span>AKS</span></div></div>
-        <div class="skill reveal"><h3>CI/CD &amp; Automation</h3><div class="items"><span>Jenkins</span><span>GitHub Actions</span><span>ArgoCD</span><span>GitOps</span></div></div>
-        <div class="skill reveal"><h3>Infrastructure as Code</h3><div class="items"><span>Terraform</span><span>Pulumi</span><span>Ansible</span></div></div>
-        <div class="skill reveal"><h3>Monitoring &amp; Observability</h3><div class="items"><span>Prometheus</span><span>Grafana</span><span>Datadog</span><span>New Relic</span><span>ELK</span></div></div>
-        <div class="skill reveal"><h3>Security &amp; Compliance</h3><div class="items"><span>SonarQube</span><span>Trivy</span><span>Zap</span><span>PCI-DSS</span><span>ISO 27001</span></div></div>
-      </div>
-    </section>
+      <!-- PRINCIPLES & CAPABILITIES -->
+      <section class="section" id="principles" aria-labelledby="principles-heading">
+        <div class="grid">
+          <div class="main-col">
+            <div class="section-header">
+              <div class="section-title-group">
+                <span class="section-index">03</span>
+                <h2 class="section-title" id="principles-heading">How I Approach Platform Work</h2>
+              </div>
+            </div>
 
-    <!-- IMPACT -->
-    <section class="sec" id="impact">
-      <div class="sec-head"><span class="idx">04</span><h2 class="reveal decrypt" data-text="By the Numbers">By the Numbers</h2></div>
-      <div class="ach">
-        <div class="stat reveal" tabindex="0"><div class="v">40%</div><div class="l">Cost reduced @ SAVii</div></div>
-        <div class="stat reveal" tabindex="0"><div class="v">2M+</div><div class="l">Daily requests served</div></div>
-        <div class="stat reveal" tabindex="0"><div class="v">90%</div><div class="l">Faster query times</div></div>
-        <div class="stat reveal" tabindex="0"><div class="v">100+</div><div class="l">K8s clusters managed</div></div>
-        <div class="stat reveal" tabindex="0"><div class="v">20min</div><div class="l">Deploy (was 2–3 hrs)</div></div>
-        <div class="stat reveal" tabindex="0"><div class="v">80%</div><div class="l">Error rate reduction</div></div>
-      </div>
-    </section>
+            <ol class="principles-list">
+              <li>
+                <p class="principle-body">
+                  <strong>Automate the boring failure mode first.</strong> If an upgrade, provisioning task, or compliance check relies on memory or a checklist, it is a latent outage. Turning repeatable toil into controllers and GitOps specs buys back engineering time permanently.
+                </p>
+              </li>
+              <li>
+                <p class="principle-body">
+                  <strong>Reliability and cost are the same discipline.</strong> Over-provisioned clusters hide performance bugs and burn runway. Clear telemetry makes it straightforward to right-size workloads, lower latency, and cut cloud spend without sacrificing headroom.
+                </p>
+              </li>
+              <li>
+                <p class="principle-body">
+                  <strong>Guardrails beat gatekeepers.</strong> Teams move faster when security scanning, audit evidence, and observability ship inside the default pipeline rather than sitting behind a separate approval queue.
+                </p>
+              </li>
+            </ol>
 
-    <!-- CONTACT -->
-    <section class="sec" id="contact">
-      <div class="sec-head"><span class="idx">05</span><h2 class="reveal decrypt" data-text="Get in Touch">Get in Touch</h2></div>
-      <div class="contact">
-        <a href="mailto:dikshits409@gmail.com">✉ dikshits409@gmail.com</a>
-        <a href="https://www.linkedin.com/in/shubham-sharma-devops/" target="_blank" rel="noopener">💼 LinkedIn</a>
-        <a href="https://github.com" target="_blank" rel="noopener">⚡ GitHub</a>
-      </div>
-      <div class="foot">
-        <span>© 2025 Shubham Sharma</span>
-      </div>
-    </section>
-  </main>
+            <h3 class="cap-heading">Capabilities</h3>
+            <dl class="cap-list">
+              <div class="cap-row">
+                <dt>Cloud Platforms</dt>
+                <dd>AWS, Google Cloud (GCP), Microsoft Azure</dd>
+              </div>
+              <div class="cap-row">
+                <dt>Orchestration</dt>
+                <dd>Kubernetes, Docker, EKS, GKE, AKS, Custom Controllers</dd>
+              </div>
+              <div class="cap-row">
+                <dt>Delivery &amp; GitOps</dt>
+                <dd>ArgoCD, GitOps, Jenkins, GitHub Actions, Kong</dd>
+              </div>
+              <div class="cap-row">
+                <dt>Infrastructure as Code</dt>
+                <dd>Terraform, Pulumi, Ansible</dd>
+              </div>
+              <div class="cap-row">
+                <dt>Observability</dt>
+                <dd>Prometheus, Grafana, Datadog, New Relic, ELK</dd>
+              </div>
+              <div class="cap-row">
+                <dt>Security &amp; Compliance</dt>
+                <dd>SonarQube, Trivy, OWASP ZAP, ISO/IEC 27001, PCI-DSS</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </section>
 
+      <!-- CONTACT -->
+      <section class="section" id="contact" aria-labelledby="contact-heading">
+        <div class="grid">
+          <div class="main-col">
+            <div class="section-header">
+              <div class="section-title-group">
+                <span class="section-index">04</span>
+                <h2 class="section-title" id="contact-heading">Get in Touch</h2>
+              </div>
+            </div>
 
+            <p class="contact-lead">
+              Always glad to talk about Staff or Principal Platform engineering roles, multi-cloud Kubernetes architecture, reliability strategy, or leading infrastructure teams.
+            </p>
+
+            <ul class="contact-list">
+              <li>
+                <span class="contact-label">Email</span>
+                <span class="contact-value">
+                  <a class="ink-link" href="mailto:dikshits409@gmail.com">dikshits409@gmail.com</a>
+                  <button type="button" class="action-btn mono copy-inline-btn" style="font-size: 0.725rem; color: var(--muted);" data-copy-email>
+                    <span class="ink-link">Copy</span>
+                    <span class="copy-feedback" aria-live="polite"></span>
+                  </button>
+                </span>
+              </li>
+              <li>
+                <span class="contact-label">GitHub</span>
+                <span class="contact-value">
+                  <a class="ink-link" href="https://github.com/shubhamsharmadvlpr" target="_blank" rel="noopener">github.com/shubhamsharmadvlpr <span aria-hidden="true">&#8599;</span></a>
+                </span>
+              </li>
+              <li>
+                <span class="contact-label">LinkedIn</span>
+                <span class="contact-value">
+                  <a class="ink-link" href="https://www.linkedin.com/in/shubham-sharma-devops/" target="_blank" rel="noopener">in/shubham-sharma-devops <span aria-hidden="true">&#8599;</span></a>
+                </span>
+              </li>
+              <li>
+                <span class="contact-label">Resume</span>
+                <span class="contact-value">
+                  <button type="button" class="action-btn ink-link" id="print-btn-footer">Print or save as PDF</button>
+                </span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="colophon">
+      <div class="colophon-left">
+        <span>&copy; 2026 Shubham Sharma</span>
+        <span class="colophon-sep" aria-hidden="true">&middot;</span>
+        <span>Gurugram, IN</span>
+        <span class="colophon-sep" aria-hidden="true" id="ist-sep" hidden>&middot;</span>
+        <span id="ist-clock" aria-label="Local time in India"></span>
+      </div>
+      <div class="colophon-right">
+        <span>Hand-coded HTML &amp; CSS</span>
+        <span class="colophon-sep" aria-hidden="true">&middot;</span>
+        <span>Press <kbd class="kbd">C</kbd> to copy email</span>
+        <span class="colophon-sep" aria-hidden="true">&middot;</span>
+        <span>Print-ready (<kbd class="kbd">&#8984;P</kbd>)</span>
+      </div>
+    </footer>
+  </div>
 
 <script>
-(function(){
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+(function () {
+  var EMAIL = "dikshits409@gmail.com";
+  var colorMeta = document.querySelector('meta[name="color-scheme"]');
+  var darkMQ = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
 
-  /* ---------- Living node field ---------- */
-  if(!reduce){
-    var canvas=document.getElementById('field'), ctx=canvas.getContext('2d');
-    var W,H,pts=[],mouse={x:-9999,y:-9999};
-    var DPR=Math.min(window.devicePixelRatio||1,2);
-    function resize(){ W=canvas.width=innerWidth*DPR; H=canvas.height=innerHeight*DPR;
-      canvas.style.width=innerWidth+'px'; canvas.style.height=innerHeight+'px'; }
-    function seed(){ var n=innerWidth<700?64:120; pts=[];
-      for(var i=0;i<n;i++) pts.push({x:Math.random()*W,y:Math.random()*H,
-        vx:(Math.random()-.5)*.25*DPR,vy:(Math.random()-.5)*.25*DPR,r:(Math.random()*1.7+.7)*DPR}); }
-    function step(){
-      ctx.clearRect(0,0,W,H);
-      for(var i=0;i<pts.length;i++){ var p=pts[i]; p.x+=p.vx; p.y+=p.vy;
-        if(p.x<0||p.x>W)p.vx*=-1; if(p.y<0||p.y>H)p.vy*=-1;
-        var dx=p.x-mouse.x,dy=p.y-mouse.y,d=Math.hypot(dx,dy);
-        if(d<150*DPR){ var f=(150*DPR-d)/(150*DPR); p.x+=(dx/d)*f*2.2*DPR; p.y+=(dy/d)*f*2.2*DPR; } }
-      for(var a=0;a<pts.length;a++) for(var b=a+1;b<pts.length;b++){
-        var dx2=pts[a].x-pts[b].x,dy2=pts[a].y-pts[b].y,dist=Math.hypot(dx2,dy2);
-        if(dist<130*DPR){ var o=1-dist/(130*DPR);
-          ctx.strokeStyle='rgba(60,232,255,'+(o*.30)+')'; ctx.lineWidth=DPR;
-          ctx.beginPath(); ctx.moveTo(pts[a].x,pts[a].y); ctx.lineTo(pts[b].x,pts[b].y); ctx.stroke(); } }
-      for(var c=0;c<pts.length;c++){
-        ctx.fillStyle='rgba(155,139,255,.95)';
-        ctx.beginPath(); ctx.arc(pts[c].x,pts[c].y,pts[c].r,0,Math.PI*2); ctx.fill(); }
-      requestAnimationFrame(step);
+  /* ---------------------------------------------------------------
+     Two-state color-scheme toggle (System vs. opposite override)
+     Follows Modern Web Guidance:
+       - Stores literal opposite only when differing from system pref
+       - Removes key when reverting back to system pref
+       - Never clears stored override when OS theme changes later
+     --------------------------------------------------------------- */
+  function getStoredScheme() {
+    try {
+      var val = localStorage.getItem("color-scheme");
+      return (val === "light" || val === "dark") ? val : null;
+    } catch (e) {
+      return null;
     }
-    addEventListener('mousemove',function(e){mouse.x=e.clientX*DPR;mouse.y=e.clientY*DPR;});
-    addEventListener('mouseout',function(){mouse.x=-9999;mouse.y=-9999;});
-    addEventListener('resize',function(){resize();seed();});
-    resize();seed();step();
   }
 
-  /* ---------- Decrypt (hover/focus + scroll reveal) ---------- */
-  var glyphs='!<>-_\\/[]{}—=+*^?#________';
-  function scramble(el){
-    var real=el.getAttribute('data-text'); if(!real) return;
-    var frame=0,queue=[];
-    for(var i=0;i<real.length;i++) queue.push({to:real[i],s:Math.floor(Math.random()*10),e:Math.floor(Math.random()*10)+12});
-    (function tick(){
-      var out='',done=0;
-      for(var i=0;i<queue.length;i++){ var q=queue[i];
-        if(frame>=q.e){out+=q.to;done++;}
-        else if(frame>=q.s){out+=glyphs[Math.floor(Math.random()*glyphs.length)];}
-        else out+=''; }
-      el.textContent=out;
-      if(done<queue.length){frame++;requestAnimationFrame(tick);} else el.textContent=real;
-    })();
+  function getSystemScheme() {
+    return (darkMQ && darkMQ.matches) ? "dark" : "light";
   }
-  document.querySelectorAll('.decrypt').forEach(function(el){
-    if(el.classList.contains('sec-head')) return;
-    el.addEventListener('mouseenter',function(){scramble(el);});
-    el.addEventListener('focus',function(){scramble(el);});
-  });
-  var heroName=document.querySelector('h1 .decrypt');
-  if(heroName) setTimeout(function(){ scramble(heroName); }, 350);
 
-  /* ---------- Scroll reveal + section-head decrypt ---------- */
-  if(reduce){ return; }
-  var io=new IntersectionObserver(function(entries){
-    entries.forEach(function(en){
-      if(en.isIntersecting){
-        en.target.classList.add('in');
-        if(en.target.classList.contains('decrypt')) scramble(en.target);
-        io.unobserve(en.target);
-      }
+  function applySchemeMeta(stored) {
+    if (colorMeta) {
+      colorMeta.content = stored ? stored : "light dark";
+    }
+  }
+
+  var toggleBtn = document.getElementById("theme-toggle");
+  if (toggleBtn) {
+    toggleBtn.addEventListener("click", function () {
+      var current = getStoredScheme() || getSystemScheme();
+      var target = current === "dark" ? "light" : "dark";
+      var system = getSystemScheme();
+      var nextStored = (target === system) ? null : target;
+      try {
+        if (nextStored) {
+          localStorage.setItem("color-scheme", nextStored);
+        } else {
+          localStorage.removeItem("color-scheme");
+        }
+      } catch (e) {}
+      applySchemeMeta(nextStored);
     });
-  },{threshold:.18});
-  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+  }
+
+  window.addEventListener("storage", function (e) {
+    if (e.key === "color-scheme") {
+      applySchemeMeta(getStoredScheme());
+    }
+  });
+
+  /* ---------------------------------------------------------------
+     Experience Expand all / Collapse all (Invoker Commands + fallback)
+     --------------------------------------------------------------- */
+  var accordion = document.getElementById("exp-accordion");
+  var toggleAllBtn = document.getElementById("toggle-all-exp");
+
+  function getExpDetails() {
+    return accordion ? accordion.querySelectorAll("details.exp-item") : [];
+  }
+
+  function syncToggleAllState() {
+    if (!toggleAllBtn) return;
+    var items = getExpDetails();
+    var allOpen = items.length > 0 && Array.prototype.every.call(items, function (d) { return d.open; });
+    toggleAllBtn.setAttribute("aria-expanded", allOpen ? "true" : "false");
+  }
+
+  function runToggleAll() {
+    var expand = toggleAllBtn.getAttribute("aria-expanded") !== "true";
+    Array.prototype.forEach.call(getExpDetails(), function (d) {
+      d.open = expand;
+    });
+    syncToggleAllState();
+  }
+
+  if (accordion && toggleAllBtn) {
+    if (Object.hasOwn(HTMLButtonElement.prototype, "commandForElement")) {
+      document.addEventListener("command", function (event) {
+        if (event.command === "--toggle-all" && event.target === accordion) {
+          runToggleAll();
+        }
+      }, { capture: true });
+    } else {
+      toggleAllBtn.addEventListener("click", runToggleAll);
+    }
+
+    accordion.addEventListener("toggle", function (event) {
+      if (event.target.matches("details.exp-item")) {
+        syncToggleAllState();
+      }
+    }, { capture: true });
+
+    syncToggleAllState();
+  }
+
+  /* ---------------------------------------------------------------
+     Before / After schematic toggles
+     --------------------------------------------------------------- */
+  document.querySelectorAll("[data-diagram][data-view]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var id = btn.getAttribute("data-diagram");
+      var view = btn.getAttribute("data-view");
+      var frame = document.getElementById("diagram-" + id);
+      if (!frame) return;
+      frame.setAttribute("data-state", view);
+      document.querySelectorAll('[data-diagram="' + id + '"]').forEach(function (other) {
+        other.setAttribute("aria-pressed", other === btn ? "true" : "false");
+      });
+    });
+  });
+
+  /* ---------------------------------------------------------------
+     Copy email (buttons + keyboard shortcut 'C')
+     --------------------------------------------------------------- */
+  var feedbackTimers = new WeakMap();
+
+  function showCopied(targetButtons) {
+    targetButtons.forEach(function (btn) {
+      var fb = btn.querySelector(".copy-feedback");
+      if (!fb) return;
+      fb.textContent = "Copied";
+      var prev = feedbackTimers.get(btn);
+      if (prev) clearTimeout(prev);
+      feedbackTimers.set(btn, setTimeout(function () {
+        fb.textContent = "";
+      }, 2200));
+    });
+  }
+
+  function copyEmail(triggerBtn) {
+    var targets = triggerBtn ? [triggerBtn] : Array.prototype.slice.call(document.querySelectorAll("[data-copy-email]"));
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(EMAIL).then(function () {
+        showCopied(targets);
+      }).catch(function () {
+        fallbackCopy(targets);
+      });
+    } else {
+      fallbackCopy(targets);
+    }
+  }
+
+  function fallbackCopy(targets) {
+    var ta = document.createElement("textarea");
+    ta.value = EMAIL;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand("copy");
+      showCopied(targets);
+    } catch (e) {}
+    document.body.removeChild(ta);
+  }
+
+  document.querySelectorAll("[data-copy-email]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      copyEmail(btn);
+    });
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : "";
+    if (tag === "input" || tag === "textarea" || tag === "select" || (e.target && e.target.isContentEditable)) return;
+    if (e.key === "c" || e.key === "C") {
+      copyEmail(null);
+    }
+  });
+
+  /* ---------------------------------------------------------------
+     Print resume helpers (auto-expand all <details> during print)
+     --------------------------------------------------------------- */
+  var printState = [];
+
+  window.addEventListener("beforeprint", function () {
+    printState = Array.prototype.map.call(getExpDetails(), function (d) {
+      var wasOpen = d.open;
+      d.open = true;
+      return { el: d, wasOpen: wasOpen };
+    });
+  });
+
+  window.addEventListener("afterprint", function () {
+    printState.forEach(function (item) {
+      item.el.open = item.wasOpen;
+    });
+    printState = [];
+  });
+
+  ["print-btn", "print-btn-footer"].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) {
+      el.addEventListener("click", function () {
+        window.print();
+      });
+    }
+  });
+
+  /* ---------------------------------------------------------------
+     Live IST clock in colophon
+     --------------------------------------------------------------- */
+  var clockEl = document.getElementById("ist-clock");
+  var clockSep = document.getElementById("ist-sep");
+  if (clockEl && typeof Intl !== "undefined" && Intl.DateTimeFormat) {
+    var fmt = new Intl.DateTimeFormat("en-IN", {
+      timeZone: "Asia/Kolkata",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false
+    });
+    function updateClock() {
+      clockEl.textContent = fmt.format(new Date()) + " IST";
+      if (clockSep) clockSep.hidden = false;
+    }
+    updateClock();
+    setInterval(updateClock, 30000);
+  }
 })();
 </script>
 </body>
